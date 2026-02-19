@@ -13,11 +13,34 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [theme, setTheme] = useState<Themes>('light');
+  const [mounted, setMounted] = useState(false);
 
+  // ✅ Read saved/system theme on first load
   useEffect(() => {
+    const savedTheme = localStorage.getItem('theme') as Themes | null;
+
+    if (savedTheme) {
+      setTheme(savedTheme);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    setMounted(true);
+  }, []);
+
+  // ✅ Apply theme & persist
+  useEffect(() => {
+    if (!mounted) return;
+
+    localStorage.setItem('theme', theme);
+
     document.documentElement.classList.remove('light', 'dark', 'solarized');
     document.documentElement.classList.add(theme);
-  }, [theme]);
+  }, [theme, mounted]);
+
+  // ✅ Prevent hydration flicker
+  if (!mounted) return null;
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
@@ -32,7 +55,6 @@ export const useTheme = () => {
   return context;
 };
 
-
 // components/ThemeToggle.tsx
 
 import { Button } from "@/components/ui/button"
@@ -41,19 +63,11 @@ import { SunMoon } from "lucide-react"
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
 
-  useEffect(() => {
-    const savedTheme = sessionStorage.getItem("theme");
-    if (savedTheme) {
-      setTheme(savedTheme as Themes);
-    }
-  }, []);
-
   return (
     <Button
       variant="ghost"
       onClick={() => {
         setTheme(theme === "light" ? "dark" : "light")
-        sessionStorage.setItem("theme", theme === "light" ? "dark" : "light")
     }}
     >
       <SunMoon />

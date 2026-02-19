@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-    images: {
+  turbopack: {
+    root: process.cwd(),
+  },
+  images: {
     remotePatterns: [
       {
         protocol: "https",
@@ -9,7 +12,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-
 };
 
 export default nextConfig;

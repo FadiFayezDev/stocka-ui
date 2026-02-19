@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import Link from "next/link";
-import "./globals.css";
+import "../globals.css";
 import {
   Sidebar,
   SidebarProvider,
@@ -56,12 +56,13 @@ import {
 } from "@/components/contexts/themeProvider";
 import { Button } from "@/components/ui/button";
 
-import { Cairo } from "next/font/google"
+import { Cairo } from "next/font/google";
+import { Toaster } from "sonner";
 
 const cairo = Cairo({
   subsets: ["arabic"],
   weight: ["400", "600", "700"],
-})
+});
 
 type SidebarItem = {
   title: string;
@@ -84,12 +85,12 @@ const sidebarSections: SidebarSection[] = [
     items: [
       {
         title: "الإحصائيات العامة",
-        href: "/pages/dashboard/overview",
+        href: "/main/pages/dashboard/overview",
         icon: CircleDollarSign,
       },
       {
         title: "تنبيهات المخزون",
-        href: "/pages/dashboard/stock-alerts",
+        href: "/main/pages/dashboard/stock-alerts",
         icon: Bell,
       },
     ],
@@ -99,12 +100,12 @@ const sidebarSections: SidebarSection[] = [
     icon: Package,
     defaultOpen: true,
     items: [
-      { title: "المنتجات", href: "/pages/products", icon: Package },
-      { title: "التصنيفات", href: "/pages/categories", icon: Tags },
-      { title: "المستودعات", href: "/pages/warehouses", icon: Warehouse },
+      { title: "المنتجات", href: "/main/pages/products", icon: Package },
+      { title: "التصنيفات", href: "/main/pages/categories", icon: Tags },
+      { title: "المستودعات", href: "/main/pages/warehouses", icon: Warehouse },
       {
         title: "حركات المخزون",
-        href: "/pages/stock-movements",
+        href: "/main/pages/stock-movements",
         icon: Activity,
       },
     ],
@@ -114,13 +115,13 @@ const sidebarSections: SidebarSection[] = [
     icon: Truck,
     defaultOpen: true,
     items: [
-      { title: "الموردين", href: "/pages/suppliers", icon: Handshake },
+      { title: "الموردين", href: "/main/pages/suppliers", icon: Handshake },
       {
         title: "أوامر الشراء",
-        href: "/pages/purchases",
+        href: "/main/pages/purchases",
         icon: ShoppingCart,
       },
-      { title: "التشغيلات", href: "/pages/batches", icon: ClipboardList },
+      { title: "التشغيلات", href: "/main/pages/batches", icon: ClipboardList },
     ],
   },
   {
@@ -128,13 +129,13 @@ const sidebarSections: SidebarSection[] = [
     icon: Store,
     defaultOpen: true,
     items: [
-      { title: "نقطة البيع (POS)", href: "/pages/pos", icon: Store },
+      { title: "نقطة البيع (POS)", href: "/main/pages/pos", icon: Store },
       {
         title: "فواتير المبيعات",
-        href: "/pages/sales-history",
+        href: "/main/pages/sales-history",
         icon: ReceiptText,
       },
-      { title: "العملاء", href: "/pages/customers", icon: Users },
+      { title: "العملاء", href: "/main/pages/customers", icon: Users },
     ],
   },
   {
@@ -144,18 +145,22 @@ const sidebarSections: SidebarSection[] = [
     items: [
       {
         title: "شجرة الحسابات",
-        href: "/pages/chart-of-accounts",
+        href: "/main/pages/chart-of-accounts",
         icon: Landmark,
       },
       {
         title: "القيود اليومية",
-        href: "/pages/journal-entries",
+        href: "/main/pages/journal-entries",
         icon: FileText,
       },
-      { title: "المصاريف", href: "/pages/expenses", icon: Wallet },
+      {
+        title: "المصاريف",
+        href: "/main/pages/expenses",
+        icon: Wallet,
+      },
       {
         title: "التقارير المالية",
-        href: "/pages/financial-reports",
+        href: "/main/pages/financial-reports",
         icon: CircleDollarSign,
       },
     ],
@@ -167,10 +172,10 @@ const sidebarSections: SidebarSection[] = [
     items: [
       {
         title: "الموظفين",
-        href: "/pages/employees",
+        href: "/main/pages/employees",
         icon: BriefcaseBusiness,
       },
-      { title: "المستخدمين", href: "/pages/users", icon: UserCog },
+      { title: "المستخدمين", href: "/main/pages/users", icon: UserCog },
     ],
   },
   {
@@ -178,8 +183,12 @@ const sidebarSections: SidebarSection[] = [
     icon: Settings,
     defaultOpen: true,
     items: [
-      { title: "العلامات التجارية", href: "/pages/brands", icon: ShieldCheck },
-      { title: "الفروع", href: "/pages/branches", icon: Building2 },
+      {
+        title: "العلامات التجارية",
+        href: "/main/pages/brands",
+        icon: ShieldCheck,
+      },
+      { title: "الفروع", href: "/main/pages/branches", icon: Building2 },
     ],
   },
 ];
@@ -210,10 +219,10 @@ export default function RootLayout({
     <html
       lang="en"
       dir="rtl"
-      className={`${inter.variable} h-screen w-screen dark overflow-hidden ${cairo.className}`}
+      className={`${inter.variable} h-screen w-screen dark overflow-hidden ${cairo.className} font-bold`}
     >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} h-full w-full antialiased overflow-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} h-full w-full antialiased overflow-hidden `}
       >
         <div className="w-full h-full flex bg-background text-foreground">
           <ThemeProvider>
@@ -225,7 +234,7 @@ export default function RootLayout({
                     <SidebarMenu>
                       <SidebarMenuItem>
                         <SidebarMenuSubButton asChild>
-                          <Link href="/" className="flex items-center gap-2">
+                          <Link href="/main/" className="flex items-center gap-2">
                             <LayoutDashboard className="h-4 w-4" />
                             لوحة التحكم
                           </Link>
@@ -252,7 +261,9 @@ export default function RootLayout({
                                 <CollapsibleTrigger asChild>
                                   <SidebarMenuButton>
                                     <SectionIcon className="h-4 w-4" />
-                                    <span className={`${cairo.className} text-sm`}>
+                                    <span
+                                      className={`${cairo.className} text-sm`}
+                                    >
                                       {section.title}
                                     </span>
                                     <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
@@ -272,7 +283,11 @@ export default function RootLayout({
                                               className="flex items-center gap-2"
                                             >
                                               <ItemIcon className="h-4 w-4" />
-                                              <span className={`${cairo.className} text-xs`}>{item.title}</span>
+                                              <span
+                                                className={`${cairo.className} text-xs`}
+                                              >
+                                                {item.title}
+                                              </span>
                                             </Link>
                                           </SidebarMenuSubButton>
                                         </SidebarMenuSubItem>
@@ -295,12 +310,13 @@ export default function RootLayout({
                     <SidebarTrigger />
                     <ThemeToggle />
                   </div>
-                  <div>0</div>
+                  {/* <div>0</div> */}
                   <div className="text font-bold">LOGO</div>
                 </header>
 
                 <div className="flex-1 h-full w-full overflow-hidden bg-background">
                   {children}
+                  <Toaster position="top-right" /> {/* مهم */}
                 </div>
               </main>
             </SidebarProvider>
