@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -6,11 +6,24 @@ import { toast } from "sonner";
 import * as z from "zod";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
-import { Field, FieldGroup, FieldLabel, FieldError } from "@/components/ui/field";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardFooter,
+} from "@/components/ui/card";
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldError,
+} from "@/components/ui/field";
 
-import { LoginService } from "@/services/auth";
+import { LoginService } from "@/services/authServices";
 import { Input } from "@/components/ui/input";
+import { useEffect } from "react";
 
 const loginSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters."),
@@ -24,6 +37,7 @@ export default function LoginForm() {
   });
 
   const router = useRouter();
+
 
   async function onSubmit(data: z.infer<typeof loginSchema>) {
     const model: LoginRequest = {
@@ -49,7 +63,9 @@ export default function LoginForm() {
       <Card className="w-full sm:max-w-md">
         <CardHeader>
           <CardTitle className="text-2xl font-bold">Login</CardTitle>
-          <CardDescription>Enter your credentials to access your account.</CardDescription>
+          <CardDescription>
+            Enter your credentials to access your account.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -60,12 +76,15 @@ export default function LoginForm() {
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor="login-username">Username</FieldLabel>
-                    <Input 
-                        {...field} 
-                        id="login-username" 
-                        className="py-4 px-3 font-bold" 
-                        placeholder="Enter username" />
-                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                    <Input
+                      {...field}
+                      id="login-username"
+                      className="py-4 px-3 font-bold"
+                      placeholder="Enter username"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
                   </Field>
                 )}
               />
@@ -75,13 +94,16 @@ export default function LoginForm() {
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <FieldLabel htmlFor="login-password">Password</FieldLabel>
-                    <Input 
-                        {...field} 
-                        id="login-password" 
-                        type="password" 
-                        className="py-4 px-3" 
-                        placeholder="Enter password" />
-                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                    <Input
+                      {...field}
+                      id="login-password"
+                      type="password"
+                      className="py-4 px-3"
+                      placeholder="Enter password"
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
                   </Field>
                 )}
               />

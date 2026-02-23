@@ -234,11 +234,43 @@ export default function RootLayout({
                     <SidebarMenu>
                       <SidebarMenuItem>
                         <SidebarMenuSubButton asChild>
-                          <Link href="/main/" className="flex items-center gap-2">
+                          <Link
+                            href="/main/"
+                            className="flex items-center gap-2"
+                          >
                             <LayoutDashboard className="h-4 w-4" />
                             لوحة التحكم
                           </Link>
                         </SidebarMenuSubButton>
+                      </SidebarMenuItem>
+                    </SidebarMenu>
+                  </SidebarGroup>
+
+                  <SidebarGroup>
+                    <SidebarGroupLabel>اختصارات</SidebarGroupLabel>
+                    <SidebarMenu>
+                      <SidebarMenuItem>
+                        <div className="flex items-center justify-center gap-1 w-full">
+                          <Link
+                            href="/main/"
+                            className="flex items-center gap-2"
+                          >
+                            <LayoutDashboard className="h-6 w-6 hover:scale-110 transition-transform duration-200" />
+                          </Link>
+                          <Link
+                            href="/main/pages/pos"
+                            className="flex items-center gap-2 hover:scale-110 transition-transform duration-200"
+                          >
+                            <Store className="h-6 w-6" />
+                          </Link>
+                          <Link
+                            href="/main/pages/products"
+                            className="flex items-center gap-2 hover:scale-110 transition-transform duration-200"
+                          >
+                            <Package className="h-6 w-6" />
+                          </Link>
+                        </div>
+
                       </SidebarMenuItem>
                     </SidebarMenu>
                   </SidebarGroup>
@@ -260,9 +292,9 @@ export default function RootLayout({
                               <SidebarMenuItem>
                                 <CollapsibleTrigger asChild>
                                   <SidebarMenuButton>
-                                    <SectionIcon className="h-4 w-4" />
+                                    <SectionIcon className="h-4 w-4 text-amber-100" />
                                     <span
-                                      className={`${cairo.className} text-sm`}
+                                      className={`${cairo.className} text-sm font-bold pr-1`}
                                     >
                                       {section.title}
                                     </span>
@@ -284,7 +316,7 @@ export default function RootLayout({
                                             >
                                               <ItemIcon className="h-4 w-4" />
                                               <span
-                                                className={`${cairo.className} text-xs`}
+                                                className={`${cairo.className} text-xs pr-1`}
                                               >
                                                 {item.title}
                                               </span>

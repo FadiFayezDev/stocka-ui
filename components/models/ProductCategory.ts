@@ -1,4 +1,5 @@
 type ProductCategory = {
-  id: number;
+  id: string;
   name: string;
+  isActive: boolean;
 }
