@@ -99,7 +99,7 @@ const WarehouseCard = ({ warehouse, direction, onUpdate }: any) => {
 };
 
 export default function WarehousePage() {
-  const [warehouses, setWarehouses] = useState<any[]>([]);
+  const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [direction, setDirection] = useState<"rtl" | "ltr">("rtl");
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -118,7 +118,7 @@ export default function WarehousePage() {
         .catch((err) => 
           err.message.includes("401")
             ? router.replace("/login")
-            : toast.error("فشل التحميل"),
+            : toast.error(`${err}: فشل التحميل`),
         )
         .finally(() => setIsLoading(false));
     };
@@ -129,7 +129,6 @@ export default function WarehousePage() {
   return (
     <div className="flex flex-col h-screen w-full bg-[#f8f9fb] dark:bg-background overflow-hidden p-6 md:p-10">
       
-      {/* Header عصري جداً */}
       <div className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 ${isRtl ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
         <div className={isRtl ? "text-right" : "text-left"}>
           <div className="flex items-center gap-3 mb-2">
@@ -163,14 +162,13 @@ export default function WarehousePage() {
         </div>
       </div>
 
-      {/* Grid المستودعات */}
-      <ScrollArea className="flex-grow">
+      <ScrollArea className="flex-grow" dir={direction}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-20">
           {/* Loop over warehouses */}
-          {[1,2,3].map((i) => (
+          {warehouses.map((warehouse) => (
             <WarehouseCard 
-              key={i} 
-              warehouse={{id: i, name: `الرئيسي ${i}`, location: "القاهرة، مصر", isActive: i !== 3}} 
+              key={warehouse.id} 
+              warehouse={warehouse} 
               direction={direction} 
             />
           ))}
