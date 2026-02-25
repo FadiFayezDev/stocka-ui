@@ -85,12 +85,12 @@ const sidebarSections: SidebarSection[] = [
     items: [
       {
         title: "الإحصائيات العامة",
-        href: "/main/pages/dashboard/overview",
+        href: "/pages/dashboard/overview",
         icon: CircleDollarSign,
       },
       {
         title: "تنبيهات المخزون",
-        href: "/main/pages/dashboard/stock-alerts",
+        href: "/pages/dashboard/stock-alerts",
         icon: Bell,
       },
     ],
@@ -100,12 +100,12 @@ const sidebarSections: SidebarSection[] = [
     icon: Package,
     defaultOpen: true,
     items: [
-      { title: "المنتجات", href: "/main/pages/products", icon: Package },
-      { title: "التصنيفات", href: "/main/pages/categories", icon: Tags },
-      { title: "المستودعات", href: "/main/pages/warehouses", icon: Warehouse },
+      { title: "المنتجات", href: "/pages/products", icon: Package },
+      { title: "التصنيفات", href: "/pages/categories", icon: Tags },
+      { title: "المستودعات", href: "/pages/warehouses", icon: Warehouse },
       {
         title: "حركات المخزون",
-        href: "/main/pages/stock-movements",
+        href: "/pages/stock-movements",
         icon: Activity,
       },
     ],
@@ -115,13 +115,13 @@ const sidebarSections: SidebarSection[] = [
     icon: Truck,
     defaultOpen: true,
     items: [
-      { title: "الموردين", href: "/main/pages/suppliers", icon: Handshake },
+      { title: "الموردين", href: "/pages/suppliers", icon: Handshake },
       {
         title: "أوامر الشراء",
-        href: "/main/pages/purchases",
+        href: "/pages/purchases",
         icon: ShoppingCart,
       },
-      { title: "التشغيلات", href: "/main/pages/batches", icon: ClipboardList },
+      { title: "التشغيلات", href: "/pages/batches", icon: ClipboardList },
     ],
   },
   {
@@ -129,13 +129,13 @@ const sidebarSections: SidebarSection[] = [
     icon: Store,
     defaultOpen: true,
     items: [
-      { title: "نقطة البيع (POS)", href: "/main/pages/pos", icon: Store },
+      { title: "نقطة البيع (POS)", href: "/pages/pos", icon: Store },
       {
         title: "فواتير المبيعات",
-        href: "/main/pages/sales-history",
+        href: "/pages/sales-history",
         icon: ReceiptText,
       },
-      { title: "العملاء", href: "/main/pages/customers", icon: Users },
+      { title: "العملاء", href: "/pages/customers", icon: Users },
     ],
   },
   {
@@ -145,22 +145,22 @@ const sidebarSections: SidebarSection[] = [
     items: [
       {
         title: "شجرة الحسابات",
-        href: "/main/pages/chart-of-accounts",
+        href: "/pages/chart-of-accounts",
         icon: Landmark,
       },
       {
         title: "القيود اليومية",
-        href: "/main/pages/journal-entries",
+        href: "/pages/journal-entries",
         icon: FileText,
       },
       {
         title: "المصاريف",
-        href: "/main/pages/expenses",
+        href: "/pages/expenses",
         icon: Wallet,
       },
       {
         title: "التقارير المالية",
-        href: "/main/pages/financial-reports",
+        href: "/pages/financial-reports",
         icon: CircleDollarSign,
       },
     ],
@@ -172,10 +172,10 @@ const sidebarSections: SidebarSection[] = [
     items: [
       {
         title: "الموظفين",
-        href: "/main/pages/employees",
+        href: "/pages/employees",
         icon: BriefcaseBusiness,
       },
-      { title: "المستخدمين", href: "/main/pages/users", icon: UserCog },
+      { title: "المستخدمين", href: "/pages/users", icon: UserCog },
     ],
   },
   {
@@ -185,10 +185,10 @@ const sidebarSections: SidebarSection[] = [
     items: [
       {
         title: "العلامات التجارية",
-        href: "/main/pages/brands",
+        href: "/pages/brands",
         icon: ShieldCheck,
       },
-      { title: "الفروع", href: "/main/pages/branches", icon: Building2 },
+      { title: "الفروع", href: "/pages/branches", icon: Building2 },
     ],
   },
 ];
@@ -235,7 +235,7 @@ export default function RootLayout({
                       <SidebarMenuItem>
                         <SidebarMenuSubButton asChild>
                           <Link
-                            href="/main/"
+                            href="/"
                             className="flex items-center gap-2"
                           >
                             <LayoutDashboard className="h-4 w-4" />
@@ -252,19 +252,19 @@ export default function RootLayout({
                       <SidebarMenuItem>
                         <div className="flex items-center justify-center gap-1 w-full">
                           <Link
-                            href="/main/"
+                            href="/"
                             className="flex items-center gap-2"
                           >
                             <LayoutDashboard className="h-6 w-6 hover:scale-110 transition-transform duration-200" />
                           </Link>
                           <Link
-                            href="/main/pages/pos"
+                            href="/pages/pos"
                             className="flex items-center gap-2 hover:scale-110 transition-transform duration-200"
                           >
                             <Store className="h-6 w-6" />
                           </Link>
                           <Link
-                            href="/main/pages/products"
+                            href="/pages/products"
                             className="flex items-center gap-2 hover:scale-110 transition-transform duration-200"
                           >
                             <Package className="h-6 w-6" />

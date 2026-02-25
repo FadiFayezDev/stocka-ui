@@ -1,1 +1,1 @@
-export const BaseApiUrl = "https://localhost:7151";
+export const BaseApiUrl = "https://stocka-h9hcadfkbfaxg7c8.francecentral-01.azurewebsites.net";

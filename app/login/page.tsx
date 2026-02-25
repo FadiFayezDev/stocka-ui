@@ -48,7 +48,7 @@ export default function LoginForm() {
     try {
       await LoginService(model);
       toast.success("Logged in!");
-      router.push("/main/");
+      router.push("/");
     } catch (err: any) {
       if (err.message.includes("404")) {
         toast.error("Username or password is incorrect");
